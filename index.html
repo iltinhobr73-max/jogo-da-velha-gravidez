@@ -113,22 +113,61 @@
 
 
   .capa{
-    position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:clamp(10px,2.4vh,24px);padding:24px;text-align:center;overflow-y:auto;
-    background:linear-gradient(135deg,#e6f1ff 0%,#efe8ff 50%,#ffe8f3 100%);
+    position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    padding:16px;overflow-y:auto;overflow-x:hidden;
+    background:linear-gradient(135deg,#dfeeff 0%,#ece3ff 50%,#ffe3f1 100%);
   }
-  .capa .selo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lilas);background:var(--lilas-bg);
-    padding:8px 22px;border-radius:999px;font-size:clamp(.95rem,2.6vh,1.5rem)}
-  .capa h1{font-size:clamp(2rem,7vh,4.2rem);max-width:14em}
-  .capa h1 span{display:block;color:var(--o);font-size:.62em;margin-top:.2em}
-  .capa .autora{font-size:clamp(1.1rem,3vh,1.8rem);color:var(--suave)}
-  .capa .autora strong{display:block;color:var(--texto);font-size:1.25em}
-  .capa .simbolos{display:flex;gap:18px}
-  .capa .simbolos svg{width:clamp(56px,10vh,96px);height:clamp(56px,10vh,96px);fill:none;stroke-width:13;stroke-linecap:round}
-  .capa .simbolos .sx{stroke:var(--x)} .capa .simbolos .so{stroke:var(--o)}
-  .capa .botao{font-size:clamp(1.2rem,3vh,1.7rem);padding:14px 44px}
+  .capa .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.65;animation:flutuar 14s ease-in-out infinite alternate}
+  .capa .b1{width:46vmax;height:46vmax;background:#9cc4ff;top:-16vmax;left:-14vmax}
+  .capa .b2{width:40vmax;height:40vmax;background:#c9b0ff;bottom:-14vmax;right:-10vmax;animation-delay:-5s}
+  .capa .b3{width:30vmax;height:30vmax;background:#ffb3d6;top:30%;left:55%;animation-delay:-9s}
+  .capa .deco{position:absolute;fill:none;stroke-width:10;stroke-linecap:round;opacity:.28;animation:flutuar 9s ease-in-out infinite alternate}
+  .capa .d1{width:90px;top:9%;left:8%;stroke:var(--x)} .capa .d2{width:70px;top:16%;right:10%;stroke:var(--o);animation-delay:-3s}
+  .capa .d3{width:60px;bottom:12%;left:12%;stroke:var(--o);animation-delay:-6s} .capa .d4{width:100px;bottom:9%;right:8%;stroke:var(--x);animation-delay:-2s}
+  .capa .d5{width:44px;top:46%;left:4%;stroke:var(--lilas);animation-delay:-4s} .capa .d6{width:44px;top:52%;right:4%;stroke:var(--lilas);animation-delay:-7s}
+
+  .capa .vidro{
+    position:relative;width:min(100%,640px);margin:auto;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8vh,18px);
+    padding:clamp(18px,4vh,40px) clamp(18px,4vw,44px);border-radius:36px;
+    background:rgba(255,255,255,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:2px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(100,70,180,.25);
+    animation:entrar .7s cubic-bezier(.2,.9,.3,1) both;
+  }
+  .capa .selo{
+    font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#fff;font-size:clamp(.8rem,2.2vh,1.1rem);
+    padding:8px 22px;border-radius:999px;background:linear-gradient(90deg,#3d6fd0,#7c5cc4,#c4468a);
+    box-shadow:0 6px 18px rgba(124,92,196,.35)
+  }
+  .capa h1{
+    font-size:clamp(2.4rem,8.5vh,4.6rem);line-height:1;letter-spacing:-.03em;
+    background:linear-gradient(90deg,#2f6fd6,#7c5cc4 55%,#cf3f86);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .capa .sub{font-size:clamp(1.15rem,3.4vh,1.9rem);font-weight:800;color:var(--texto);position:relative;padding-bottom:10px}
+  .capa .sub::after{content:"";position:absolute;left:20%;right:20%;bottom:0;height:5px;border-radius:5px;background:linear-gradient(90deg,#6ea8ff,#a98bf0,#ff8cc2)}
+  .capa .mini{
+    --m:clamp(96px,17vh,150px);width:var(--m);height:var(--m);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:6px;margin:4px 0;
+  }
+  .capa .mini i{background:#fff;border-radius:10px;box-shadow:0 3px 8px rgba(80,60,140,.15);display:flex;align-items:center;justify-content:center}
+  .capa .mini svg{width:68%;height:68%;fill:none;stroke-width:14;stroke-linecap:round;opacity:0;animation:aparecer .5s cubic-bezier(.2,1.6,.4,1) forwards}
+  .capa .mini .x svg{stroke:var(--x)} .capa .mini .o svg{stroke:var(--o)}
+  .capa .mini i:nth-child(1) svg{animation-delay:.5s} .capa .mini i:nth-child(5) svg{animation-delay:.9s} .capa .mini i:nth-child(9) svg{animation-delay:1.3s}
+  .capa .mini i:nth-child(3) svg{animation-delay:.7s} .capa .mini i:nth-child(7) svg{animation-delay:1.1s}
+  .capa .temas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  .capa .temas span{font-weight:700;font-size:clamp(.8rem,2vh,1rem);padding:5px 14px;border-radius:999px;background:#fff;color:var(--suave);box-shadow:0 2px 8px rgba(80,60,140,.1)}
+  .capa .autora{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--suave);font-size:clamp(.95rem,2.4vh,1.2rem);margin-top:4px}
+  .capa .autora strong{
+    font-size:clamp(1.7rem,5vh,2.6rem);letter-spacing:-.01em;color:var(--texto);
+  }
+  .capa .autora::before{content:"";width:60px;height:4px;border-radius:4px;background:#d9cff5;margin-bottom:10px}
+  .capa .botao{font-size:clamp(1.15rem,3vh,1.6rem);padding:14px 46px;margin-top:6px;animation:brilho 2s ease-in-out infinite}
+  .capa .botao span{display:inline-block;transition:transform .2s;margin-left:6px}
+  .capa .botao:hover span{transform:translateX(6px)}
   .capa.sai{animation:sair .45s ease forwards}
+  @keyframes aparecer{from{opacity:0;transform:scale(0) rotate(-90deg)}to{opacity:1;transform:scale(1) rotate(0)}}
   @keyframes sair{to{opacity:0;transform:scale(1.04)}}
+  @keyframes flutuar{from{transform:translate(0,0) rotate(0)}to{transform:translate(3vmin,4vmin) rotate(14deg)}}
+  @keyframes brilho{50%{box-shadow:0 8px 34px rgba(196,70,138,.55)}}
 
   .confete{position:fixed;top:-20px;width:11px;height:18px;border-radius:3px;pointer-events:none;z-index:5;animation:cair linear forwards}
 
@@ -137,20 +176,23 @@
   @keyframes pulo{50%{transform:scale(1.04)}}
   @keyframes entrar{from{opacity:0;transform:translateY(20px) scale(.97)}}
   @keyframes cair{to{transform:translateY(110vh) rotate(720deg)}}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confete{display:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.capa .mini svg{opacity:1}.confete{display:none}}
 </style>
 </head>
 <body>
 
 <div id="capa" class="capa">
-  <div class="selo">Trabalho de Ciências</div>
-  <h1>Jogo da Velha<span>Desafio da Gravidez</span></h1>
-  <div class="simbolos" aria-hidden="true">
-    <svg class="sx" viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg>
-    <svg class="so" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d4" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d5" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d6" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg>
+  <div class="vidro">
+    <div class="selo">Trabalho de Ciências</div>
+    <h1>Jogo da Velha</h1>
+    <div class="sub">Desafio da Gravidez</div>
+    <div class="mini" aria-hidden="true"><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i></div>
+    <div class="temas"><span>Fecundação</span><span>Pré-natal</span><span>Prevenção</span></div>
+    <div class="autora">Apresentado por<strong>Eduarda Lima</strong></div>
+    <button id="comecar" class="botao" type="button">Começar <span>→</span></button>
   </div>
-  <p class="autora">Apresentado por<strong>Eduarda Lima</strong></p>
-  <button id="comecar" class="botao" type="button">Começar</button>
 </div>
 
 <main id="jogo" inert>
