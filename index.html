@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jogo da Velha — Desafio de Conhecimentos Gerais | Eduarda Lima</title>
+<title>Jogo da Velha — Desafio de Matemática | Eduarda Lima</title>
 <style>
   :root{
     --texto:#2d2a4a; --suave:#5f5a82;
@@ -185,11 +185,11 @@
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d4" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d5" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d6" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg>
   <div class="vidro">
-    <div class="selo">Quiz de conhecimentos gerais</div>
+    <div class="selo">Quiz de matemática</div>
     <h1>Jogo da Velha</h1>
-    <div class="sub">Desafio de Conhecimentos Gerais</div>
+    <div class="sub">Desafio de Matemática</div>
     <div class="mini" aria-hidden="true"><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i></div>
-    <div class="temas"><span>Curiosidades</span><span>Entretenimento</span><span>Variedades</span></div>
+    <div class="temas"><span>Cálculo mental</span><span>Matemática</span><span>Raciocínio lógico</span></div>
     <div class="autora">Apresentado por<strong>Eduarda Lima</strong></div>
     <button id="comecar" class="botao" type="button">Começar <span>→</span></button>
   </div>
@@ -198,7 +198,7 @@
 <main id="jogo" inert>
   <header>
     <h1>Jogo da Velha</h1>
-    <p>Desafio de Conhecimentos Gerais</p>
+    <p>Desafio de Matemática</p>
   </header>
 
   <section class="placar" aria-label="Placar">
@@ -230,356 +230,356 @@
 // As alternativas são embaralhadas na hora de exibir.
 const PERGUNTAS = [
   [
-    "Cinema",
-    "Qual é o nome do hotel no filme O Iluminado?",
+    "Porcentagem",
+    "Um produto de R$ 250 recebe 20% de desconto. Qual é o preço final?",
     [
-      "Overlook",
-      "Continental",
-      "Grand Budapest",
-      "Bates"
+      "R$ 200",
+      "R$ 210",
+      "R$ 225",
+      "R$ 230"
     ],
-    "O hotel Overlook é o cenário principal do filme."
+    "250 × 0,80 = 200."
   ],
   [
-    "Cinema",
-    "Em De Volta para o Futuro, qual carro é transformado em máquina do tempo?",
+    "Cálculo mental",
+    "Quanto é 17 × 12?",
     [
-      "DeLorean DMC-12",
-      "Ford Mustang",
-      "Pontiac Firebird",
-      "Chevrolet Camaro"
+      "204",
+      "194",
+      "214",
+      "224"
     ],
-    "Doc Brown transforma um DeLorean DMC-12 em máquina do tempo."
+    "17 × 10 + 17 × 2 = 204."
   ],
   [
-    "Cinema",
-    "Qual é o nome do reino fictício de Pantera Negra?",
+    "Porcentagem",
+    "Um preço aumenta 25% e depois diminui 20%. Qual a variação final?",
     [
-      "Wakanda",
-      "Genosha",
-      "Latveria",
-      "Sokovia"
+      "0%",
+      "5% de aumento",
+      "5% de redução",
+      "10% de aumento"
     ],
-    "Wakanda é o reino fictício de T'Challa."
+    "1,25 × 0,8 = 1."
   ],
   [
-    "Séries",
-    "Em qual cidade fictícia se passa Stranger Things?",
+    "Frações",
+    "Quanto é 3/4 + 2/3?",
     [
-      "Hawkins",
-      "Riverdale",
-      "Sunnydale",
-      "Smallville"
+      "17/12",
+      "5/7",
+      "5/12",
+      "13/12"
     ],
-    "Hawkins, Indiana, é a cidade fictícia onde começa a história."
+    "9/12 + 8/12 = 17/12."
   ],
   [
-    "Séries",
-    "Qual é o nome da empresa de papel da série The Office (versão americana)?",
+    "Potências",
+    "Quanto é 2⁵ × 2³?",
     [
-      "Dunder Mifflin",
-      "Sterling Cooper",
-      "Waystar Royco",
-      "Los Pollos Hermanos"
+      "256",
+      "64",
+      "128",
+      "512"
     ],
-    "Os funcionários da série trabalham na Dunder Mifflin."
+    "2⁵ × 2³ = 2⁸ = 256."
   ],
   [
-    "Games",
-    "Qual era o nome original de Mario no jogo Donkey Kong de 1981?",
+    "Álgebra",
+    "Se 3x − 7 = 20, quanto vale x?",
     [
-      "Jumpman",
-      "Mr. Video Game",
-      "Super Luigi",
-      "Plumber Man"
+      "9",
+      "7",
+      "11",
+      "13"
     ],
-    "Mario era conhecido como Jumpman no jogo original."
+    "3x = 27, logo x = 9."
   ],
   [
-    "Games",
-    "Qual estúdio desenvolveu o jogo Minecraft originalmente?",
+    "Geometria",
+    "Qual a área de um triângulo de base 14 cm e altura 9 cm?",
     [
-      "Mojang",
-      "Rockstar",
-      "Ubisoft",
-      "Valve"
+      "63 cm²",
+      "126 cm²",
+      "46 cm²",
+      "72 cm²"
     ],
-    "Minecraft foi criado por Markus Persson e desenvolvido pela Mojang."
+    "14 × 9 ÷ 2 = 63."
   ],
   [
-    "Games",
-    "Qual cidade fictícia é o principal cenário de GTA: San Andreas, no início da história?",
+    "Probabilidade",
+    "Ao lançar dois dados justos, qual a chance de obter soma 7?",
     [
-      "Los Santos",
-      "Vice City",
-      "Liberty City",
-      "Las Venturas"
+      "1/6",
+      "1/12",
+      "1/9",
+      "1/36"
     ],
-    "CJ retorna a Los Santos no começo do jogo."
+    "Há 6 resultados favoráveis entre 36 possíveis."
   ],
   [
-    "Games",
-    "Qual personagem de Pokémon evolui para Gyarados?",
+    "Cálculo mental",
+    "Quanto é 125 × 8?",
     [
-      "Magikarp",
-      "Psyduck",
-      "Goldeen",
-      "Poliwag"
+      "1000",
+      "900",
+      "1100",
+      "950"
     ],
-    "Magikarp evolui para Gyarados."
+    "125 × 8 = 1000."
   ],
   [
-    "Música",
-    "Qual banda lançou a música Bohemian Rhapsody?",
+    "Raciocínio lógico",
+    "Qual o próximo número da sequência 2, 6, 12, 20, 30?",
     [
-      "Queen",
-      "Pink Floyd",
-      "The Beatles",
-      "Led Zeppelin"
+      "42",
+      "40",
+      "44",
+      "36"
     ],
-    "A música foi lançada pelo Queen em 1975."
+    "As diferenças são 4, 6, 8, 10 e 12."
   ],
   [
-    "Música",
-    "Qual cantor lançou o álbum Thriller em 1982?",
+    "Regra de três",
+    "Se 6 máquinas produzem 120 peças em uma hora, quantas 9 máquinas iguais produzem nesse tempo?",
     [
-      "Michael Jackson",
-      "Prince",
-      "Lionel Richie",
-      "Stevie Wonder"
-    ],
-    "Thriller é um dos álbuns mais famosos de Michael Jackson."
-  ],
-  [
-    "Música",
-    "Qual dupla brasileira ficou conhecida pela música Evidências?",
-    [
-      "Chitãozinho & Xororó",
-      "Zezé Di Camargo & Luciano",
-      "Leandro & Leonardo",
-      "Bruno & Marrone"
-    ],
-    "A gravação de Chitãozinho & Xororó tornou a canção um clássico popular."
-  ],
-  [
-    "Marcas",
-    "Qual marca de carros utiliza um touro em seu logotipo?",
-    [
-      "Lamborghini",
-      "Ferrari",
-      "Maserati",
-      "Porsche"
-    ],
-    "O touro é o símbolo da Lamborghini."
-  ],
-  [
-    "Marcas",
-    "Qual empresa criou o navegador Chrome?",
-    [
-      "Google",
-      "Microsoft",
-      "Mozilla",
-      "Apple"
-    ],
-    "O Chrome foi lançado pelo Google em 2008."
-  ],
-  [
-    "Marcas",
-    "Qual marca criou originalmente o tênis Air Jordan?",
-    [
-      "Nike",
-      "Adidas",
-      "Puma",
-      "Reebok"
-    ],
-    "A linha Air Jordan surgiu da parceria entre Nike e Michael Jordan."
-  ],
-  [
-    "Comidas",
-    "Qual é o ingrediente principal do guacamole?",
-    [
-      "Abacate",
-      "Pepino",
-      "Azeitona",
-      "Pimentão"
-    ],
-    "O guacamole é preparado principalmente com abacate."
-  ],
-  [
-    "Comidas",
-    "Qual ingrediente dá ao wasabi tradicional seu sabor característico?",
-    [
-      "Rizoma de wasabi",
-      "Raiz de gengibre",
-      "Semente de mostarda",
-      "Pimenta verde"
-    ],
-    "O wasabi tradicional é feito com o rizoma da planta Wasabia japonica."
-  ],
-  [
-    "Comidas",
-    "Qual queijo é tradicionalmente utilizado em uma salada grega?",
-    [
-      "Feta",
-      "Gorgonzola",
-      "Brie",
-      "Parmesão"
-    ],
-    "O feta é um queijo tradicional da Grécia."
-  ],
-  [
-    "Curiosidades",
-    "Qual animal possui impressões digitais muito semelhantes às humanas?",
-    [
-      "Coala",
-      "Panda",
-      "Suricato",
-      "Capivara"
-    ],
-    "Os coalas têm impressões digitais surpreendentemente parecidas com as nossas."
-  ],
-  [
-    "Curiosidades",
-    "Qual animal possui três corações?",
-    [
-      "Polvo",
-      "Tubarão",
-      "Golfinho",
-      "Crocodilo"
-    ],
-    "Dois corações bombeiam sangue para as brânquias e um para o restante do corpo."
-  ],
-  [
-    "Curiosidades",
-    "Qual animal é conhecido por produzir fezes em formato de cubo?",
-    [
-      "Vombate",
-      "Coala",
-      "Tamanduá",
-      "Castor"
-    ],
-    "O intestino do vombate molda suas fezes em pequenos cubos."
-  ],
-  [
-    "Curiosidades",
-    "Qual destes objetos foi inventado primeiro?",
-    [
-      "Telefone",
-      "Televisão",
-      "Forno de micro-ondas",
-      "Controle remoto de TV"
-    ],
-    "O telefone foi desenvolvido no século XIX, antes dos demais objetos."
-  ],
-  [
-    "Cotidiano",
-    "Qual é a função do pequeno furo presente em muitas tampas de caneta?",
-    [
-      "Permitir passagem de ar em caso de engasgo",
-      "Impedir que a tinta evapore",
-      "Aumentar a pressão da tinta",
-      "Facilitar a impressão da marca"
-    ],
-    "Em tampas ventiladas, a abertura ajuda a reduzir o risco de asfixia se forem engolidas."
-  ],
-  [
-    "Cotidiano",
-    "O que significa a letra E na indicação E de combustível de muitos carros?",
-    [
-      "Empty",
-      "Economy",
-      "Energy",
-      "Engine"
-    ],
-    "Empty significa vazio em inglês."
-  ],
-  [
-    "Cotidiano",
-    "Qual material é usado como núcleo na maioria dos lápis comuns?",
-    [
-      "Grafite",
-      "Chumbo",
-      "Carvão mineral",
-      "Estanho"
-    ],
-    "O núcleo do lápis comum é composto de grafite e argila."
-  ],
-  [
-    "Internet",
-    "Qual plataforma de transmissões de games surgiu como uma divisão da Justin.tv?",
-    [
-      "Twitch",
-      "YouTube",
-      "Discord",
-      "Vimeo"
-    ],
-    "A Twitch surgiu em 2011 como uma divisão da Justin.tv."
-  ],
-  [
-    "Internet",
-    "Qual era o limite original de caracteres de uma publicação no Twitter?",
-    [
-      "140",
+      "180",
       "160",
-      "200",
-      "280"
+      "150",
+      "200"
     ],
-    "O limite original era de 140 caracteres."
+    "Cada máquina produz 20 peças; 9 × 20 = 180."
   ],
   [
-    "Esportes",
-    "Qual jogador de futebol ficou conhecido pelo apelido O Fenômeno?",
+    "Geometria",
+    "Qual a hipotenusa de um triângulo retângulo com catetos 9 e 12?",
     [
-      "Ronaldo Nazário",
-      "Romário",
-      "Ronaldinho Gaúcho",
-      "Rivaldo"
+      "15",
+      "18",
+      "21",
+      "13"
     ],
-    "Ronaldo Nazário recebeu o apelido O Fenômeno."
+    "√(81 + 144) = 15."
   ],
   [
-    "Esportes",
-    "Em qual esporte o termo birdie significa concluir um buraco com uma tacada abaixo do par?",
+    "Porcentagem",
+    "R$ 80 representam 16% de qual valor?",
     [
-      "Golfe",
-      "Polo",
-      "Críquete",
-      "Beisebol"
+      "R$ 500",
+      "R$ 400",
+      "R$ 600",
+      "R$ 480"
     ],
-    "Birdie é o resultado de uma tacada abaixo do par no golfe."
+    "80 ÷ 0,16 = 500."
   ],
   [
-    "Carros",
-    "Qual fabricante produziu o modelo Skyline GT-R R34?",
+    "Álgebra",
+    "Se x + y = 18 e x − y = 4, quanto vale x?",
     [
-      "Nissan",
-      "Toyota",
-      "Honda",
-      "Mazda"
+      "11",
+      "9",
+      "7",
+      "13"
     ],
-    "O Skyline GT-R R34 é um modelo esportivo da Nissan."
+    "Somando as equações: 2x = 22."
   ],
   [
-    "Carros",
-    "Qual marca é conhecida pelo logotipo com quatro anéis entrelaçados?",
+    "Cálculo mental",
+    "Quanto é 999 + 999 + 999?",
     [
-      "Audi",
-      "Opel",
-      "Volvo",
-      "Subaru"
+      "2997",
+      "2999",
+      "3000",
+      "2996"
     ],
-    "Os quatro anéis remetem às quatro marcas que formaram a Auto Union."
+    "3000 − 3 = 2997."
   ],
   [
-    "Lógica",
-    "Em uma corrida, você ultrapassa a pessoa que está em segundo lugar. Em qual posição fica?",
+    "Geometria",
+    "Quantas diagonais possui um octógono?",
     [
-      "Segundo lugar",
-      "Primeiro lugar",
-      "Terceiro lugar",
-      "Quarto lugar"
+      "20",
+      "16",
+      "24",
+      "28"
     ],
-    "Ao ultrapassar o segundo colocado, você assume a posição dele."
+    "8 × (8 − 3) ÷ 2 = 20."
+  ],
+  [
+    "Frações",
+    "Quanto é 5/6 de 72?",
+    [
+      "60",
+      "54",
+      "48",
+      "66"
+    ],
+    "72 ÷ 6 × 5 = 60."
+  ],
+  [
+    "Estatística",
+    "Qual é a mediana dos números 3, 5, 8, 12, 20, 24?",
+    [
+      "10",
+      "8",
+      "12",
+      "11"
+    ],
+    "A média dos dois valores centrais é (8 + 12)/2."
+  ],
+  [
+    "Matemática financeira",
+    "R$ 1000 aplicados a juros compostos de 10% ao ano rendem quanto de juros em dois anos?",
+    [
+      "R$ 210",
+      "R$ 200",
+      "R$ 220",
+      "R$ 110"
+    ],
+    "1000 × 1,1² = 1210; juros = 210."
+  ],
+  [
+    "Raciocínio lógico",
+    "Cinco pessoas se cumprimentam uma vez por par. Quantos apertos de mão acontecem?",
+    [
+      "10",
+      "15",
+      "20",
+      "25"
+    ],
+    "5 × 4 ÷ 2 = 10."
+  ],
+  [
+    "Potências",
+    "Qual é a raiz cúbica de 1728?",
+    [
+      "12",
+      "14",
+      "16",
+      "18"
+    ],
+    "12³ = 1728."
+  ],
+  [
+    "Cálculo mental",
+    "Quanto é 35²?",
+    [
+      "1225",
+      "1125",
+      "1325",
+      "1205"
+    ],
+    "35 × 35 = 1225."
+  ],
+  [
+    "Probabilidade",
+    "Uma caixa tem 4 bolas azuis e 6 vermelhas. Qual a chance de retirar duas azuis sem reposição?",
+    [
+      "2/15",
+      "4/25",
+      "1/5",
+      "1/3"
+    ],
+    "4/10 × 3/9 = 2/15."
+  ],
+  [
+    "Álgebra",
+    "Qual é a maior raiz de x² − 9x + 20 = 0?",
+    [
+      "5",
+      "4",
+      "9",
+      "10"
+    ],
+    "(x − 4)(x − 5) = 0."
+  ],
+  [
+    "Geometria",
+    "Qual é o volume de um cubo de aresta 7 cm?",
+    [
+      "343 cm³",
+      "294 cm³",
+      "49 cm³",
+      "147 cm³"
+    ],
+    "7³ = 343."
+  ],
+  [
+    "Raciocínio lógico",
+    "Um relógio marca 3h30. Qual o menor ângulo entre os ponteiros?",
+    [
+      "75°",
+      "90°",
+      "60°",
+      "105°"
+    ],
+    "O ponteiro das horas está a 105° e o dos minutos a 180°."
+  ],
+  [
+    "Cálculo mental",
+    "Quanto é 48 ÷ 6 × 3 + 2?",
+    [
+      "26",
+      "10",
+      "24",
+      "30"
+    ],
+    "Divisão e multiplicação da esquerda para a direita: 8 × 3 + 2."
+  ],
+  [
+    "Estatística",
+    "A média de quatro números é 15. Três são 10, 14 e 18. Qual o quarto?",
+    [
+      "18",
+      "16",
+      "20",
+      "22"
+    ],
+    "A soma é 60; 60 − 42 = 18."
+  ],
+  [
+    "Regra de três",
+    "Quatro torneiras iguais enchem um tanque em 6 horas. Quanto tempo duas torneiras levam?",
+    [
+      "12 horas",
+      "3 horas",
+      "8 horas",
+      "10 horas"
+    ],
+    "Metade da vazão exige o dobro do tempo."
+  ],
+  [
+    "Porcentagem",
+    "Qual é o aumento percentual de 80 para 100?",
+    [
+      "25%",
+      "20%",
+      "30%",
+      "15%"
+    ],
+    "(100 − 80) ÷ 80 = 0,25."
+  ],
+  [
+    "Raciocínio lógico",
+    "Um pai tem 40 anos e o filho 10. Daqui a quantos anos o pai terá o dobro da idade do filho?",
+    [
+      "20",
+      "10",
+      "15",
+      "30"
+    ],
+    "40 + x = 2(10 + x), então x = 20."
+  ],
+  [
+    "Combinatória",
+    "Quantos códigos de três algarismos distintos podem ser feitos usando apenas 1, 2, 3, 4 e 5?",
+    [
+      "60",
+      "125",
+      "20",
+      "120"
+    ],
+    "5 × 4 × 3 = 60."
   ]
 ];
 
