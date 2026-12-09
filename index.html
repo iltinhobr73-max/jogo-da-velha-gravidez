@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo da Velha — Desafio da Gravidez</title>
+<style>
+  :root{
+    --texto:#2d2a4a; --suave:#5f5a82;
+    --x:#2f6fd6; --x-bg:#e3efff;
+    --o:#cf3f86; --o-bg:#ffe6f2;
+    --lilas:#7c5cc4; --lilas-bg:#efe8ff;
+    --certo:#17804f; --certo-bg:#dcf6e9;
+    --errado:#bd2f45; --errado-bg:#ffe3e7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+    color:var(--texto);
+    background:linear-gradient(135deg,#e6f1ff 0%,#efe8ff 50%,#ffe8f3 100%) fixed;
+    min-height:100vh;min-height:100dvh;
+  }
+  main{
+    min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(8px,1.6vh,18px);padding:12px;
+  }
+  header{text-align:center}
+  h1{font-size:clamp(1.5rem,4.4vh,2.8rem);line-height:1.15;letter-spacing:-.02em}
+  header p{color:var(--lilas);font-weight:700;font-size:clamp(1rem,2.8vh,1.6rem)}
+
+  .placar{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(94vw,520px)}
+  .ponto{background:#fff;border-radius:16px;padding:6px;text-align:center;box-shadow:0 4px 14px rgba(80,60,140,.1)}
+  .ponto span{display:block;font-size:.85rem;font-weight:700;color:var(--suave)}
+  .ponto strong{font-size:clamp(1.4rem,3.6vh,2.1rem)}
+  .ponto.px strong{color:var(--x)} .ponto.po strong{color:var(--o)} .ponto.pe strong{color:var(--lilas)}
+
+  .vez{
+    font-size:clamp(1.1rem,3vh,1.7rem);font-weight:800;text-align:center;
+    padding:6px 28px;border-radius:999px;border:3px solid currentColor;
+    transition:background .3s,color .3s;
+  }
+  .vez.X{color:var(--x);background:var(--x-bg)}
+  .vez.O{color:var(--o);background:var(--o-bg)}
+  .vez.E{color:var(--lilas);background:var(--lilas-bg)}
+  .vez.festa{animation:pulo .6s ease 3}
+
+  .tabuleiro{
+    --lado:max(240px,min(94vw,calc(100vh - 310px),640px));
+    --lado:max(240px,min(94vw,calc(100dvh - 310px),640px));
+    width:var(--lado);height:var(--lado);
+    display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+    gap:clamp(8px,1.4vh,14px);
+  }
+  .casa{
+    position:relative;border:0;border-radius:22px;background:#fff;cursor:pointer;
+    box-shadow:0 6px 18px rgba(80,60,140,.14);
+    display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;
+    font:inherit;color:#8d83b5;transition:transform .15s,box-shadow .15s,opacity .3s;
+  }
+  .casa:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(80,60,140,.22)}
+  .casa .num{font-size:clamp(1.6rem,5vh,3rem);font-weight:700}
+  .casa svg{position:absolute;inset:18%;width:64%;height:64%;fill:none;stroke-width:13;stroke-linecap:round}
+  .casa:disabled{cursor:default}
+  .casa.X{background:var(--x-bg)} .casa.O{background:var(--o-bg)}
+  .casa.X svg{stroke:var(--x)} .casa.O svg{stroke:var(--o)}
+  .casa.nova svg{animation:surgir .5s cubic-bezier(.2,1.6,.4,1)}
+  .casa.errou{animation:tremer .5s;background:var(--errado-bg)}
+  .casa.venceu{animation:pulo .8s ease infinite;outline:6px solid #ffc94d}
+  .tabuleiro.fim .casa:not(.venceu){opacity:.55}
+
+  .botao{
+    font:inherit;font-weight:800;font-size:1.1rem;color:#fff;cursor:pointer;
+    background:linear-gradient(90deg,#3d6fd0,#7c5cc4,#c4468a);
+    border:0;border-radius:999px;padding:12px 34px;box-shadow:0 6px 18px rgba(124,92,196,.35);
+  }
+  .botao:hover{filter:brightness(1.08)}
+  button:focus-visible{outline:4px solid #ffb300;outline-offset:3px}
+
+  .fundo{
+    position:fixed;inset:0;background:rgba(45,42,74,.6);z-index:10;
+    display:flex;padding:12px;overflow-y:auto;
+  }
+  .cartao{
+    margin:auto;width:min(100%,900px);background:#fff;border-radius:26px;
+    padding:clamp(16px,3vh,32px);animation:entrar .25s ease;
+  }
+  .etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .etiqueta{font-weight:800;font-size:.95rem;padding:4px 14px;border-radius:999px;background:var(--lilas-bg);color:#5b3fa3}
+  .etiqueta.X{background:var(--x-bg);color:#1f57b0} .etiqueta.O{background:var(--o-bg);color:#a82668}
+  h2{font-size:clamp(1.25rem,3.8vh,2.1rem);line-height:1.3;margin-bottom:clamp(10px,2vh,20px);outline:0}
+  .opcoes{display:grid;gap:clamp(8px,1.3vh,12px)}
+  .opcao{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    font:inherit;font-size:clamp(1.05rem,2.7vh,1.45rem);color:var(--texto);
+    background:#f6f4ff;border:3px solid #e4def8;border-radius:16px;
+    padding:clamp(8px,1.4vh,14px) 14px;cursor:pointer;
+  }
+  .opcao b{
+    flex:none;width:1.9em;height:1.9em;border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;color:var(--lilas);
+  }
+  .opcao:not(:disabled):hover{border-color:var(--lilas)}
+  .opcao:disabled{cursor:default;color:var(--texto)}
+  .opcao.certa{background:var(--certo-bg);border-color:var(--certo);font-weight:700;animation:pulo .5s}
+  .opcao.errada{background:var(--errado-bg);border-color:var(--errado);animation:tremer .5s}
+  .retorno{margin-top:14px;padding:14px 18px;border-radius:16px;font-size:clamp(1rem,2.5vh,1.3rem);line-height:1.45}
+  .retorno strong{display:block;font-size:1.15em}
+  .retorno.certa{background:var(--certo-bg)} .retorno.certa strong{color:var(--certo)}
+  .retorno.errada{background:var(--errado-bg)} .retorno.errada strong{color:var(--errado)}
+  .rodape{text-align:center;margin-top:14px}
+
+  .confete{position:fixed;top:-20px;width:11px;height:18px;border-radius:3px;pointer-events:none;z-index:5;animation:cair linear forwards}
+
+  @keyframes surgir{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
+  @keyframes tremer{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+  @keyframes pulo{50%{transform:scale(1.04)}}
+  @keyframes entrar{from{opacity:0;transform:translateY(20px) scale(.97)}}
+  @keyframes cair{to{transform:translateY(110vh) rotate(720deg)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confete{display:none}}
+</style>
+</head>
+<body>
+
+<main id="jogo">
+  <header>
+    <h1>Jogo da Velha</h1>
+    <p>Desafio da Gravidez</p>
+  </header>
+
+  <section class="placar" aria-label="Placar">
+    <div class="ponto px"><span>Vitórias X</span><strong id="pX">0</strong></div>
+    <div class="ponto pe"><span>Empates</span><strong id="pE">0</strong></div>
+    <div class="ponto po"><span>Vitórias O</span><strong id="pO">0</strong></div>
+  </section>
+
+  <div id="vez" class="vez X" aria-live="polite"></div>
+  <div id="tabuleiro" class="tabuleiro"></div>
+  <button id="nova" class="botao" type="button">Nova partida</button>
+</main>
+
+<div id="fundo" class="fundo" role="dialog" aria-modal="true" aria-labelledby="pergunta" hidden>
+  <div class="cartao">
+    <div class="etiquetas">
+      <span id="equipe" class="etiqueta"></span>
+      <span id="tema" class="etiqueta"></span>
+    </div>
+    <h2 id="pergunta" tabindex="-1"></h2>
+    <div id="opcoes" class="opcoes"></div>
+    <div id="retorno" aria-live="polite" hidden></div>
+    <div class="rodape"><button id="continuar" class="botao" type="button" hidden>Continuar</button></div>
+  </div>
+</div>
+
+<script>
+// Formato: [tema, pergunta, [alternativa CORRETA, errada, errada, errada], explicação]
+// As alternativas são embaralhadas na hora de exibir.
+const PERGUNTAS = [
+  // Fecundação
+  ["Fecundação","O que é a fecundação?",
+    ["A união do espermatozoide com o óvulo","A saída do óvulo do ovário","A eliminação da camada interna do útero","O nascimento do bebê"],
+    "Na fecundação, o espermatozoide se une ao óvulo (ovócito) e forma o zigoto, a primeira célula do novo ser."],
+  ["Fecundação","Onde a fecundação normalmente acontece?",
+    ["Na tuba uterina","No ovário","Na vagina","Na bexiga"],
+    "O encontro costuma ocorrer na tuba uterina. Depois, o embrião segue até o útero."],
+  ["Fecundação","Como se chama a liberação do óvulo pelo ovário?",
+    ["Ovulação","Menstruação","Nidação","Amamentação"],
+    "Na ovulação, o ovário libera o óvulo. É o período fértil do ciclo, cuja data pode variar."],
+  ["Fecundação","O que é a nidação?",
+    ["A fixação do embrião na parede do útero","O corte do cordão umbilical","A formação do espermatozoide","A produção do leite materno"],
+    "Cerca de 6 a 10 dias após a fecundação, o embrião se implanta no endométrio, a camada interna do útero."],
+  ["Fecundação","Quem determina o sexo cromossômico do bebê?",
+    ["O espermatozoide, que leva um cromossomo X ou Y","O óvulo, que sempre leva um cromossomo Y","A alimentação da gestante","A fase da lua na fecundação"],
+    "O óvulo leva um cromossomo X. O espermatozoide pode levar X (em geral, XX: menina) ou Y (em geral, XY: menino)."],
+
+  // Desenvolvimento do bebê
+  ["Desenvolvimento do bebê","Quanto tempo dura, em média, uma gestação, contando da última menstruação?",
+    ["Cerca de 40 semanas","Cerca de 20 semanas","Cerca de 30 semanas","Cerca de 52 semanas"],
+    "A gestação dura em média 40 semanas. Antes de 37 semanas completas, o nascimento é considerado prematuro."],
+  ["Desenvolvimento do bebê","Qual órgão leva oxigênio e nutrientes da mãe para o bebê, junto com o cordão umbilical?",
+    ["Placenta","Estômago","Fígado da mãe","Bexiga"],
+    "A placenta faz as trocas entre mãe e bebê. O cordão umbilical liga o bebê à placenta."],
+  ["Desenvolvimento do bebê","Qual é uma função do líquido amniótico?",
+    ["Proteger o bebê contra impactos","Digerir os alimentos da mãe","Produzir óvulos","Substituir a placenta"],
+    "O líquido amniótico amortece impactos, ajuda a manter a temperatura e permite que o bebê se movimente."],
+  ["Desenvolvimento do bebê","Qual destes começa a funcionar bem cedo, por volta da 6ª semana de gestação?",
+    ["O coração","Os dentes permanentes","A visão de cores completa","A fala"],
+    "A atividade cardíaca já pode ser vista no ultrassom por volta da 6ª semana."],
+  ["Desenvolvimento do bebê","A partir de que fase o embrião passa a ser chamado de feto?",
+    ["Por volta da 9ª semana após a fecundação","No dia da fecundação","Somente no 9º mês","Apenas depois do nascimento"],
+    "Da fecundação até o fim da 8ª semana é o período embrionário. Depois começa o período fetal."],
+  ["Desenvolvimento do bebê","Quando a gestante costuma começar a sentir o bebê se mexer?",
+    ["Entre 16 e 22 semanas","Na 2ª semana","Na 5ª semana","Somente no dia do parto"],
+    "Os movimentos costumam ser percebidos entre 16 e 22 semanas. Se diminuírem mais adiante, é preciso procurar atendimento."],
+
+  // Pré-natal
+  ["Pré-natal","O que é o pré-natal?",
+    ["O acompanhamento de saúde durante a gravidez","Um exame feito só no dia do parto","A primeira vacina do bebê","Um tipo de método contraceptivo"],
+    "O pré-natal acompanha a saúde da gestante e do bebê e ajuda a prevenir e tratar problemas."],
+  ["Pré-natal","Quando o pré-natal deve começar?",
+    ["Assim que a gravidez for descoberta","Somente no 7º mês","Apenas se houver dor","Depois do parto"],
+    "O ideal é começar o quanto antes, de preferência até a 12ª semana."],
+  ["Pré-natal","Quantas consultas de pré-natal o Ministério da Saúde recomenda, no mínimo?",
+    ["7 consultas","1 consulta","2 consultas","3 consultas"],
+    "A recomendação é de pelo menos 7 consultas, além de pelo menos 1 consulta odontológica."],
+  ["Pré-natal","O pré-natal é oferecido gratuitamente no Brasil?",
+    ["Sim, pelo SUS","Não, apenas em clínicas particulares","Só para maiores de 18 anos","Só para gestantes casadas"],
+    "Toda gestante, de qualquer idade, tem direito ao pré-natal gratuito pelo SUS. A UBS é a porta de entrada."],
+  ["Pré-natal","Qual exame usa ondas sonoras para acompanhar o bebê dentro do útero?",
+    ["Ultrassonografia","Radiografia","Eletrocardiograma","Exame de vista"],
+    "A ultrassonografia usa ultrassom, sem radiação ionizante, para avaliar a gestação."],
+  ["Pré-natal","Por que a gestante faz teste de sífilis, HIV e hepatite B?",
+    ["Para tratar ou prevenir a transmissão ao bebê","Para descobrir o sexo do bebê","Para calcular o peso da mãe","Para escolher o nome do bebê"],
+    "Essas infecções podem passar para o bebê. Descobrir cedo permite tratamento ou prevenção."],
+
+  // Cuidados na gravidez
+  ["Cuidados na gravidez","Qual vitamina ajuda a prevenir defeitos no tubo neural do bebê?",
+    ["Ácido fólico (vitamina B9)","Vitamina C","Vitamina K","Vitamina E"],
+    "O ácido fólico é indicado, com orientação profissional, desde antes da gravidez e no começo dela."],
+  ["Cuidados na gravidez","Qual quantidade de álcool é considerada segura na gravidez?",
+    ["Nenhuma quantidade","Uma taça por dia","Apenas nos fins de semana","Qualquer quantidade depois do 3º mês"],
+    "Não existe dose segura. O álcool atravessa a placenta e pode causar danos permanentes ao bebê."],
+  ["Cuidados na gravidez","O que o cigarro na gravidez pode causar?",
+    ["Baixo peso ao nascer e parto prematuro","Mais oxigênio para o bebê","Fortalecimento dos pulmões do bebê","Nenhum efeito"],
+    "Fumar reduz o oxigênio que chega ao bebê. A fumaça de outras pessoas também faz mal."],
+  ["Cuidados na gravidez","Como a gestante deve usar medicamentos?",
+    ["Somente com orientação de um profissional de saúde","Por indicação de amigas","Conforme dicas da internet","Repetindo qualquer receita antiga"],
+    "Alguns remédios, e até certos chás e produtos naturais, podem prejudicar o bebê."],
+  ["Cuidados na gravidez","Qual é a melhor forma de alimentação na gravidez?",
+    ["Variada, com frutas, verduras, feijão e boa hidratação","Comer o dobro de tudo","Fazer dieta restritiva por conta própria","Trocar as refeições por ultraprocessados"],
+    "“Comer por dois” é mito. O importante é a qualidade, com comida de verdade e acompanhamento."],
+  ["Cuidados na gravidez","Qual sinal na gravidez exige atendimento médico imediato?",
+    ["Sangramento vaginal","Aumento gradual da barriga","Sentir o bebê se mexer","Aumento das mamas"],
+    "Sangramento, perda de líquido, dor forte, febre, dor de cabeça intensa ou visão embaçada são sinais de alerta."],
+
+  // Prevenção
+  ["Prevenção","Qual método ajuda a evitar a gravidez E também protege contra ISTs?",
+    ["Camisinha (preservativo)","Pílula anticoncepcional","DIU","Tabelinha"],
+    "A camisinha, interna ou externa, protege contra ISTs. Pode ser combinada com outro método contraceptivo."],
+  ["Prevenção","Sobre a pílula do dia seguinte, o que é correto?",
+    ["É para emergências e não protege contra ISTs","É o melhor método para uso diário","Protege contra o HIV","Interrompe uma gravidez já iniciada"],
+    "É um método de emergência: quanto antes for tomada, maior a eficácia. Não é abortiva nem protege contra ISTs."],
+  ["Prevenção","A vacina dTpa, aplicada a partir da 20ª semana, ajuda a proteger o recém-nascido principalmente contra qual doença?",
+    ["Coqueluche","Dengue","Catapora","Febre amarela"],
+    "Os anticorpos da mãe passam ao bebê. A dTpa também protege contra difteria e tétano."],
+  ["Prevenção","Por que a gestante deve evitar carne crua ou malpassada?",
+    ["Pelo risco de infecções, como a toxoplasmose","Porque carne não tem nutrientes","Porque faz o bebê nascer sem cabelo","Porque impede o ultrassom"],
+    "A toxoplasmose pode afetar o bebê. Também é importante lavar bem as mãos, frutas e verduras."],
+
+  // Gravidez na adolescência
+  ["Gravidez na adolescência","Qual risco é maior na gravidez na adolescência?",
+    ["Parto prematuro e bebê com baixo peso","Nenhum risco diferente","O bebê nascer já andando","A gestação durar dois anos"],
+    "A gravidez precoce tem mais riscos para a saúde da mãe e do bebê, por isso o pré-natal é essencial."],
+  ["Gravidez na adolescência","Uma adolescente grávida deve:",
+    ["Iniciar o pré-natal e continuar estudando, com apoio","Esconder a gravidez até o parto","Abandonar a escola obrigatoriamente","Evitar os serviços de saúde"],
+    "Ela tem direito a cuidado em saúde e a continuar os estudos. O apoio da família e da escola faz diferença."],
+  ["Gravidez na adolescência","O que ajuda a prevenir a gravidez na adolescência?",
+    ["Educação sexual e acesso a serviços de saúde","Evitar conversar sobre o assunto","Confiar em mitos da internet","Achar que na primeira vez não se engravida"],
+    "Informação confiável, diálogo e acesso a métodos contraceptivos ajudam. É possível engravidar já na primeira relação."]
+];
+
+const LINHAS = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+const SIMBOLO = {
+  X:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg>',
+  O:'<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg>'
+};
+
+const $ = id => document.getElementById(id);
+const placar = {X:0, O:0, E:0};
+const vezesUsada = PERGUNTAS.map(() => 0); // prioriza perguntas menos vistas entre partidas
+let casas, jogador, baralho, fim, pendente, proximoInicio = "X";
+
+function embaralhar(lista){
+  const a = [...lista];
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function novaPartida(){
+  casas = Array(9).fill("");
+  jogador = proximoInicio;
+  proximoInicio = jogador === "X" ? "O" : "X";
+  // pop() retira do final: as menos usadas ficam por último
+  baralho = embaralhar(PERGUNTAS.map((_, i) => i)).sort((a, b) => vezesUsada[b] - vezesUsada[a]);
+  fim = false;
+  pendente = null;
+  document.querySelectorAll(".confete").forEach(c => c.remove());
+  $("fundo").hidden = true;
+  $("jogo").inert = false;
+  $("tabuleiro").classList.remove("fim");
+  $("tabuleiro").innerHTML = "";
+  casas.forEach((_, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "casa";
+    b.innerHTML = `<span class="num">${i + 1}</span>`;
+    b.setAttribute("aria-label", `Casa ${i + 1}, vazia`);
+    b.onclick = () => abrirPergunta(i);
+    $("tabuleiro").appendChild(b);
+  });
+  mostrarVez();
+}
+
+function mostrarVez(){
+  $("vez").className = "vez " + jogador;
+  $("vez").textContent = `Vez da Equipe ${jogador}`;
+}
+
+function abrirPergunta(indice){
+  if(fim || casas[indice] || pendente) return;
+  const n = baralho.pop();
+  vezesUsada[n]++;
+  const [tema, texto, alternativas, explicacao] = PERGUNTAS[n];
+  const certa = alternativas[0];
+  pendente = {indice, acertou:false};
+
+  $("equipe").textContent = `Equipe ${jogador} • Casa ${indice + 1}`;
+  $("equipe").className = "etiqueta " + jogador;
+  $("tema").textContent = tema;
+  $("pergunta").textContent = texto;
+  $("retorno").hidden = true;
+  $("continuar").hidden = true;
+  $("opcoes").innerHTML = "";
+
+  embaralhar(alternativas).forEach((alt, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "opcao";
+    b.innerHTML = `<b>${"ABCD"[i]}</b><span></span>`;
+    b.querySelector("span").textContent = alt;
+    b.onclick = () => responder(b, alt === certa, certa, explicacao);
+    $("opcoes").appendChild(b);
+  });
+
+  $("jogo").inert = true;
+  $("fundo").hidden = false;
+  $("fundo").scrollTop = 0;
+  $("pergunta").focus();
+}
+
+function responder(botao, acertou, certa, explicacao){
+  pendente.acertou = acertou;
+  document.querySelectorAll(".opcao").forEach(b => {
+    b.disabled = true;
+    if(b.querySelector("span").textContent === certa){
+      b.classList.add("certa");
+      b.querySelector("b").textContent = "✓";
+    }
+  });
+  if(!acertou){
+    botao.classList.add("errada");
+    botao.querySelector("b").textContent = "✗";
+  }
+  const r = $("retorno");
+  r.className = "retorno " + (acertou ? "certa" : "errada");
+  r.innerHTML = "<strong></strong><span></span>";
+  r.querySelector("strong").textContent = acertou
+    ? "🎉 Resposta certa! A casa é de vocês."
+    : "Não foi dessa vez. A casa continua vazia.";
+  r.querySelector("span").textContent = explicacao;
+  r.hidden = false;
+  $("continuar").hidden = false;
+  $("continuar").focus({preventScroll:true});
+  r.scrollIntoView({block:"nearest"});
+}
+
+function continuar(){
+  if(!pendente) return;
+  const {indice, acertou} = pendente;
+  pendente = null;
+  $("fundo").hidden = true;
+  $("jogo").inert = false;
+  const casa = $("tabuleiro").children[indice];
+
+  if(acertou){
+    casas[indice] = jogador;
+    casa.innerHTML = SIMBOLO[jogador];
+    casa.classList.add(jogador, "nova");
+    casa.setAttribute("aria-label", `Casa ${indice + 1}, ${jogador}`);
+    casa.disabled = true;
+
+    const linha = LINHAS.find(l => l.every(i => casas[i] === jogador));
+    if(linha) return encerrar(jogador, linha);
+    if(casas.every(Boolean)) return encerrar("E");
+  } else {
+    casa.classList.remove("errou");
+    void casa.offsetWidth; // reinicia a animação
+    casa.classList.add("errou");
+    setTimeout(() => casa.classList.remove("errou"), 600);
+  }
+
+  // Sem perguntas restantes: encerra para não repetir nenhuma
+  if(!baralho.length) return encerrar("E", null, "🤝 Acabaram as perguntas: empate!");
+
+  jogador = jogador === "X" ? "O" : "X";
+  mostrarVez();
+}
+
+function encerrar(resultado, linha, mensagem){
+  fim = true;
+  placar[resultado]++;
+  $("p" + resultado).textContent = placar[resultado];
+  [...$("tabuleiro").children].forEach(c => c.disabled = true);
+  $("vez").className = `vez ${resultado} festa`;
+
+  if(linha){
+    $("vez").textContent = `🏆 Equipe ${resultado} venceu!`;
+    $("tabuleiro").classList.add("fim");
+    linha.forEach(i => {
+      $("tabuleiro").children[i].classList.remove("nova");
+      $("tabuleiro").children[i].classList.add("venceu");
+    });
+    soltarConfete();
+  } else {
+    $("vez").textContent = mensagem || "🤝 Deu empate!";
+  }
+  $("nova").focus();
+}
+
+function soltarConfete(){
+  const cores = ["#6ea8ff","#a98bf0","#ff8cc2","#ffc94d","#6fd6b0"];
+  for(let i = 0; i < 90; i++){
+    const c = document.createElement("i");
+    c.className = "confete";
+    c.style.left = Math.random() * 98 + "vw";
+    c.style.background = cores[i % cores.length];
+    c.style.animationDuration = 2 + Math.random() * 2 + "s";
+    c.style.animationDelay = Math.random() * .8 + "s";
+    c.onanimationend = () => c.remove();
+    document.body.appendChild(c);
+  }
+}
+
+$("continuar").onclick = continuar;
+$("nova").onclick = novaPartida;
+novaPartida();
+</script>
+</body>
+</html>
