@@ -1,7 +1,7 @@
-# Jogo da Velha — Desafio de Matemática
+# Jogo da Velha — Desafio das Batalhas de Rima
 
-Jogo educativo em que cada casa só é conquistada acertando uma pergunta de múltipla escolha. São 32 perguntas exclusivamente de matemática, com explicação após cada resposta.
+Quiz sobre a cultura brasileira de batalhas de rima, com 32 perguntas de múltipla escolha e explicações. Cada casa é conquistada acertando uma pergunta.
 
-Como usar: abra o `index.html` no navegador (computador ou celular). Não precisa de instalação, login ou internet para jogar localmente.
+Abra `index.html` no navegador para jogar. A primeira alternativa de cada item em `PERGUNTAS` é a correta; as alternativas são embaralhadas na interface.
 
-Para editar as perguntas, altere a lista `PERGUNTAS` no início do script. A primeira alternativa de cada pergunta é a correta; o jogo embaralha na hora de exibir.
+Fontes de consulta histórica: https://www.batalhasbr.com.br/historia e https://www.rapdab.com.br/2026/08/30/campeoes-da-bda-batalha-da-aldeia/ e https://www.rapdab.com.br/2026/11/21/todos-campeoes-duelo-de-mcs-nacional/.
