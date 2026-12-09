@@ -189,7 +189,7 @@
     <h1>Jogo da Velha</h1>
     <div class="sub">Desafio de Conhecimentos Gerais</div>
     <div class="mini" aria-hidden="true"><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i></div>
-    <div class="temas"><span>Ciências</span><span>História</span><span>Geografia</span><span>Variedades</span></div>
+    <div class="temas"><span>Curiosidades</span><span>Entretenimento</span><span>Variedades</span></div>
     <div class="autora">Apresentado por<strong>Eduarda Lima</strong></div>
     <button id="comecar" class="botao" type="button">Começar <span>→</span></button>
   </div>
@@ -230,356 +230,356 @@
 // As alternativas são embaralhadas na hora de exibir.
 const PERGUNTAS = [
   [
-    "História",
-    "Qual tratado encerrou formalmente a guerra entre a Alemanha e os Aliados após a Primeira Guerra Mundial?",
+    "Cinema",
+    "Qual é o nome do hotel no filme O Iluminado?",
     [
-      "Tratado de Versalhes",
-      "Tratado de Tordesilhas",
-      "Tratado de Utrecht",
-      "Tratado de Maastricht"
+      "Overlook",
+      "Continental",
+      "Grand Budapest",
+      "Bates"
     ],
-    "O Tratado de Versalhes foi assinado em 1919."
+    "O hotel Overlook é o cenário principal do filme."
   ],
   [
-    "História",
-    "Qual revolta ocorreu no Brasil em 1835 e foi liderada principalmente por africanos muçulmanos?",
+    "Cinema",
+    "Em De Volta para o Futuro, qual carro é transformado em máquina do tempo?",
     [
-      "Revolta dos Malês",
-      "Balaiada",
-      "Sabinada",
-      "Cabanagem"
+      "DeLorean DMC-12",
+      "Ford Mustang",
+      "Pontiac Firebird",
+      "Chevrolet Camaro"
     ],
-    "A Revolta dos Malês ocorreu em Salvador, em janeiro de 1835."
+    "Doc Brown transforma um DeLorean DMC-12 em máquina do tempo."
   ],
   [
-    "História",
-    "Qual civilização desenvolveu a escrita cuneiforme?",
+    "Cinema",
+    "Qual é o nome do reino fictício de Pantera Negra?",
     [
-      "Suméria",
-      "Fenícia",
-      "Romana",
-      "Persa"
+      "Wakanda",
+      "Genosha",
+      "Latveria",
+      "Sokovia"
     ],
-    "Os sumérios desenvolveram a escrita cuneiforme na Mesopotâmia."
+    "Wakanda é o reino fictício de T'Challa."
   ],
   [
-    "História",
-    "Qual conferência de 1884–1885 estabeleceu regras para a ocupação colonial europeia na África?",
+    "Séries",
+    "Em qual cidade fictícia se passa Stranger Things?",
     [
-      "Conferência de Berlim",
-      "Congresso de Viena",
-      "Conferência de Bandung",
-      "Conferência de Potsdam"
+      "Hawkins",
+      "Riverdale",
+      "Sunnydale",
+      "Smallville"
     ],
-    "A Conferência de Berlim estabeleceu regras para a expansão colonial europeia na África."
+    "Hawkins, Indiana, é a cidade fictícia onde começa a história."
   ],
   [
-    "História",
-    "Qual presidente brasileiro governava quando foi promulgado o AI-5?",
+    "Séries",
+    "Qual é o nome da empresa de papel da série The Office (versão americana)?",
     [
-      "Costa e Silva",
-      "Castelo Branco",
-      "Emílio Médici",
-      "Ernesto Geisel"
+      "Dunder Mifflin",
+      "Sterling Cooper",
+      "Waystar Royco",
+      "Los Pollos Hermanos"
     ],
-    "O AI-5 foi decretado em dezembro de 1968, durante o governo Costa e Silva."
+    "Os funcionários da série trabalham na Dunder Mifflin."
   ],
   [
-    "Geografia",
-    "Qual estreito separa a Ásia da América do Norte?",
+    "Games",
+    "Qual era o nome original de Mario no jogo Donkey Kong de 1981?",
     [
-      "Estreito de Bering",
-      "Estreito de Gibraltar",
-      "Estreito de Ormuz",
-      "Estreito de Malaca"
+      "Jumpman",
+      "Mr. Video Game",
+      "Super Luigi",
+      "Plumber Man"
     ],
-    "O estreito de Bering separa a Rússia do Alasca."
+    "Mario era conhecido como Jumpman no jogo original."
   ],
   [
-    "Geografia",
-    "Qual país é completamente cercado pela África do Sul?",
+    "Games",
+    "Qual estúdio desenvolveu o jogo Minecraft originalmente?",
     [
-      "Lesoto",
-      "Botsuana",
-      "Eswatini",
-      "Namíbia"
+      "Mojang",
+      "Rockstar",
+      "Ubisoft",
+      "Valve"
     ],
-    "Lesoto é um enclave inteiramente cercado pela África do Sul."
+    "Minecraft foi criado por Markus Persson e desenvolvido pela Mojang."
   ],
   [
-    "Geografia",
-    "Qual é a capital da Mongólia?",
+    "Games",
+    "Qual cidade fictícia é o principal cenário de GTA: San Andreas, no início da história?",
     [
-      "Ulaanbaatar",
-      "Astana",
-      "Tashkent",
-      "Bishkek"
+      "Los Santos",
+      "Vice City",
+      "Liberty City",
+      "Las Venturas"
     ],
-    "Ulaanbaatar, também chamada Ulã Bator, é a capital da Mongólia."
+    "CJ retorna a Los Santos no começo do jogo."
   ],
   [
-    "Geografia",
-    "Qual deserto costeiro se estende principalmente pelo norte do Chile?",
+    "Games",
+    "Qual personagem de Pokémon evolui para Gyarados?",
     [
-      "Atacama",
-      "Gobi",
-      "Kalahari",
-      "Namibe"
+      "Magikarp",
+      "Psyduck",
+      "Goldeen",
+      "Poliwag"
     ],
-    "O Atacama é conhecido por sua extrema aridez."
+    "Magikarp evolui para Gyarados."
   ],
   [
-    "Geografia",
-    "Qual cordilheira é tradicionalmente considerada parte da fronteira entre Europa e Ásia?",
+    "Música",
+    "Qual banda lançou a música Bohemian Rhapsody?",
     [
-      "Urais",
-      "Alpes",
-      "Andes",
-      "Pireneus"
+      "Queen",
+      "Pink Floyd",
+      "The Beatles",
+      "Led Zeppelin"
     ],
-    "Os montes Urais integram a divisão geográfica convencional entre Europa e Ásia."
+    "A música foi lançada pelo Queen em 1975."
   ],
   [
-    "Ciências",
-    "Qual organela realiza a maior parte da produção de ATP durante a respiração aeróbica em células humanas?",
+    "Música",
+    "Qual cantor lançou o álbum Thriller em 1982?",
     [
-      "Mitocôndria",
-      "Lisossomo",
-      "Complexo golgiense",
-      "Ribossomo"
+      "Michael Jackson",
+      "Prince",
+      "Lionel Richie",
+      "Stevie Wonder"
     ],
-    "As mitocôndrias produzem ATP principalmente pela fosforilação oxidativa."
+    "Thriller é um dos álbuns mais famosos de Michael Jackson."
   ],
   [
-    "Ciências",
-    "Qual elemento químico tem número atômico 74?",
+    "Música",
+    "Qual dupla brasileira ficou conhecida pela música Evidências?",
     [
-      "Tungstênio",
-      "Titânio",
-      "Tântalo",
-      "Molibdênio"
+      "Chitãozinho & Xororó",
+      "Zezé Di Camargo & Luciano",
+      "Leandro & Leonardo",
+      "Bruno & Marrone"
     ],
-    "O tungstênio, de símbolo W, possui 74 prótons."
+    "A gravação de Chitãozinho & Xororó tornou a canção um clássico popular."
   ],
   [
-    "Ciências",
-    "Qual fenômeno explica a mudança de frequência percebida quando uma fonte sonora se aproxima?",
+    "Marcas",
+    "Qual marca de carros utiliza um touro em seu logotipo?",
     [
-      "Efeito Doppler",
-      "Difração",
-      "Polarização",
-      "Ressonância"
+      "Lamborghini",
+      "Ferrari",
+      "Maserati",
+      "Porsche"
     ],
-    "O movimento relativo entre fonte e observador altera a frequência percebida."
+    "O touro é o símbolo da Lamborghini."
   ],
   [
-    "Ciências",
-    "Qual tipo de ligação química une os aminoácidos em uma proteína?",
+    "Marcas",
+    "Qual empresa criou o navegador Chrome?",
     [
-      "Peptídica",
-      "Glicosídica",
-      "Fosfodiéster",
-      "Metálica"
+      "Google",
+      "Microsoft",
+      "Mozilla",
+      "Apple"
     ],
-    "A ligação peptídica une o grupo carboxila de um aminoácido ao grupo amino de outro."
+    "O Chrome foi lançado pelo Google em 2008."
   ],
   [
-    "Ciências",
-    "Qual lua de Saturno possui uma atmosfera densa rica em nitrogênio?",
+    "Marcas",
+    "Qual marca criou originalmente o tênis Air Jordan?",
     [
-      "Titã",
-      "Encélado",
-      "Europa",
-      "Io"
+      "Nike",
+      "Adidas",
+      "Puma",
+      "Reebok"
     ],
-    "Titã possui uma atmosfera espessa composta principalmente por nitrogênio."
+    "A linha Air Jordan surgiu da parceria entre Nike e Michael Jordan."
   ],
   [
-    "Matemática",
-    "Dois dados comuns e justos são lançados. Qual a probabilidade de a soma ser 9?",
+    "Comidas",
+    "Qual é o ingrediente principal do guacamole?",
     [
-      "1/9",
-      "1/6",
-      "1/12",
-      "1/18"
+      "Abacate",
+      "Pepino",
+      "Azeitona",
+      "Pimentão"
     ],
-    "Há quatro resultados favoráveis entre 36: (3,6), (4,5), (5,4) e (6,3)."
+    "O guacamole é preparado principalmente com abacate."
   ],
   [
-    "Matemática",
-    "Um produto sofre aumento de 20% e depois desconto de 20%. Qual a variação final?",
+    "Comidas",
+    "Qual ingrediente dá ao wasabi tradicional seu sabor característico?",
     [
-      "Redução de 4%",
-      "Nenhuma variação",
-      "Aumento de 4%",
-      "Redução de 2%"
+      "Rizoma de wasabi",
+      "Raiz de gengibre",
+      "Semente de mostarda",
+      "Pimenta verde"
     ],
-    "Multiplicando 1,2 por 0,8, obtemos 0,96 do preço inicial."
+    "O wasabi tradicional é feito com o rizoma da planta Wasabia japonica."
   ],
   [
-    "Matemática",
-    "Quantas diagonais possui um decágono?",
+    "Comidas",
+    "Qual queijo é tradicionalmente utilizado em uma salada grega?",
     [
-      "35",
-      "40",
-      "45",
-      "30"
+      "Feta",
+      "Gorgonzola",
+      "Brie",
+      "Parmesão"
     ],
-    "A fórmula n(n−3)/2 resulta em 10 × 7 / 2 = 35."
+    "O feta é um queijo tradicional da Grécia."
   ],
   [
-    "Matemática",
-    "Qual é o logaritmo de 81 na base 3?",
+    "Curiosidades",
+    "Qual animal possui impressões digitais muito semelhantes às humanas?",
     [
-      "4",
-      "3",
-      "9",
-      "27"
+      "Coala",
+      "Panda",
+      "Suricato",
+      "Capivara"
     ],
-    "3 elevado à quarta potência é 81."
+    "Os coalas têm impressões digitais surpreendentemente parecidas com as nossas."
   ],
   [
-    "Matemática",
-    "Qual é a soma dos 20 primeiros números naturais positivos?",
+    "Curiosidades",
+    "Qual animal possui três corações?",
     [
-      "210",
+      "Polvo",
+      "Tubarão",
+      "Golfinho",
+      "Crocodilo"
+    ],
+    "Dois corações bombeiam sangue para as brânquias e um para o restante do corpo."
+  ],
+  [
+    "Curiosidades",
+    "Qual animal é conhecido por produzir fezes em formato de cubo?",
+    [
+      "Vombate",
+      "Coala",
+      "Tamanduá",
+      "Castor"
+    ],
+    "O intestino do vombate molda suas fezes em pequenos cubos."
+  ],
+  [
+    "Curiosidades",
+    "Qual destes objetos foi inventado primeiro?",
+    [
+      "Telefone",
+      "Televisão",
+      "Forno de micro-ondas",
+      "Controle remoto de TV"
+    ],
+    "O telefone foi desenvolvido no século XIX, antes dos demais objetos."
+  ],
+  [
+    "Cotidiano",
+    "Qual é a função do pequeno furo presente em muitas tampas de caneta?",
+    [
+      "Permitir passagem de ar em caso de engasgo",
+      "Impedir que a tinta evapore",
+      "Aumentar a pressão da tinta",
+      "Facilitar a impressão da marca"
+    ],
+    "Em tampas ventiladas, a abertura ajuda a reduzir o risco de asfixia se forem engolidas."
+  ],
+  [
+    "Cotidiano",
+    "O que significa a letra E na indicação E de combustível de muitos carros?",
+    [
+      "Empty",
+      "Economy",
+      "Energy",
+      "Engine"
+    ],
+    "Empty significa vazio em inglês."
+  ],
+  [
+    "Cotidiano",
+    "Qual material é usado como núcleo na maioria dos lápis comuns?",
+    [
+      "Grafite",
+      "Chumbo",
+      "Carvão mineral",
+      "Estanho"
+    ],
+    "O núcleo do lápis comum é composto de grafite e argila."
+  ],
+  [
+    "Internet",
+    "Qual plataforma de transmissões de games surgiu como uma divisão da Justin.tv?",
+    [
+      "Twitch",
+      "YouTube",
+      "Discord",
+      "Vimeo"
+    ],
+    "A Twitch surgiu em 2011 como uma divisão da Justin.tv."
+  ],
+  [
+    "Internet",
+    "Qual era o limite original de caracteres de uma publicação no Twitter?",
+    [
+      "140",
+      "160",
       "200",
-      "190",
-      "220"
+      "280"
     ],
-    "A soma é 20 × 21 / 2 = 210."
+    "O limite original era de 140 caracteres."
   ],
   [
     "Esportes",
-    "Qual seleção venceu a primeira Copa do Mundo masculina de futebol, em 1930?",
+    "Qual jogador de futebol ficou conhecido pelo apelido O Fenômeno?",
     [
-      "Uruguai",
-      "Argentina",
-      "Brasil",
-      "Itália"
+      "Ronaldo Nazário",
+      "Romário",
+      "Ronaldinho Gaúcho",
+      "Rivaldo"
     ],
-    "O Uruguai sediou e venceu o torneio de 1930."
+    "Ronaldo Nazário recebeu o apelido O Fenômeno."
   ],
   [
     "Esportes",
-    "Em qual cidade ocorreram os primeiros Jogos Olímpicos modernos, em 1896?",
+    "Em qual esporte o termo birdie significa concluir um buraco com uma tacada abaixo do par?",
     [
-      "Atenas",
-      "Paris",
-      "Londres",
-      "Roma"
+      "Golfe",
+      "Polo",
+      "Críquete",
+      "Beisebol"
     ],
-    "Os primeiros Jogos Olímpicos da era moderna ocorreram em Atenas."
+    "Birdie é o resultado de uma tacada abaixo do par no golfe."
   ],
   [
-    "Esportes",
-    "Qual é a distância oficial de uma maratona?",
+    "Carros",
+    "Qual fabricante produziu o modelo Skyline GT-R R34?",
     [
-      "42,195 km",
-      "40,000 km",
-      "41,500 km",
-      "45,000 km"
+      "Nissan",
+      "Toyota",
+      "Honda",
+      "Mazda"
     ],
-    "A distância oficial da maratona é 42 quilômetros e 195 metros."
+    "O Skyline GT-R R34 é um modelo esportivo da Nissan."
   ],
   [
-    "Esportes",
-    "No xadrez, qual peça pode capturar por meio da regra en passant?",
+    "Carros",
+    "Qual marca é conhecida pelo logotipo com quatro anéis entrelaçados?",
     [
-      "Peão",
-      "Bispo",
-      "Cavalo",
-      "Torre"
+      "Audi",
+      "Opel",
+      "Volvo",
+      "Subaru"
     ],
-    "En passant é uma captura especial entre peões."
+    "Os quatro anéis remetem às quatro marcas que formaram a Auto Union."
   ],
   [
-    "Cultura",
-    "Quem escreveu o romance Cem Anos de Solidão?",
+    "Lógica",
+    "Em uma corrida, você ultrapassa a pessoa que está em segundo lugar. Em qual posição fica?",
     [
-      "Gabriel García Márquez",
-      "Jorge Luis Borges",
-      "Pablo Neruda",
-      "Mario Vargas Llosa"
+      "Segundo lugar",
+      "Primeiro lugar",
+      "Terceiro lugar",
+      "Quarto lugar"
     ],
-    "O romance de Gabriel García Márquez foi publicado em 1967."
-  ],
-  [
-    "Cultura",
-    "Qual artista pintou Guernica?",
-    [
-      "Pablo Picasso",
-      "Salvador Dalí",
-      "Joan Miró",
-      "Diego Rivera"
-    ],
-    "Picasso pintou Guernica em 1937."
-  ],
-  [
-    "Cultura",
-    "Qual movimento literário brasileiro teve como marco a publicação de Memórias Póstumas de Brás Cubas?",
-    [
-      "Realismo",
-      "Romantismo",
-      "Simbolismo",
-      "Parnasianismo"
-    ],
-    "A obra de Machado de Assis, publicada em livro em 1881, marca o Realismo brasileiro."
-  ],
-  [
-    "Cultura",
-    "Qual filósofo escreveu a obra A República?",
-    [
-      "Platão",
-      "Aristóteles",
-      "Epicuro",
-      "Sêneca"
-    ],
-    "A República é um diálogo filosófico de Platão."
-  ],
-  [
-    "Tecnologia",
-    "Qual protocolo é responsável por traduzir nomes de domínio em endereços IP?",
-    [
-      "DNS",
-      "HTTP",
-      "SMTP",
-      "FTP"
-    ],
-    "O DNS permite consultar endereços IP associados a nomes de domínio."
-  ],
-  [
-    "Tecnologia",
-    "Qual é a representação decimal do número binário 101101?",
-    [
-      "45",
-      "41",
-      "43",
-      "47"
-    ],
-    "32 + 8 + 4 + 1 = 45."
-  ],
-  [
-    "Conhecimentos gerais",
-    "Qual unidade do Sistema Internacional mede a intensidade de corrente elétrica?",
-    [
-      "Ampere",
-      "Volt",
-      "Ohm",
-      "Watt"
-    ],
-    "O ampere mede corrente; volt mede tensão, ohm resistência e watt potência."
-  ],
-  [
-    "Conhecimentos gerais",
-    "Qual idioma pertence à família das línguas urálicas?",
-    [
-      "Húngaro",
-      "Romeno",
-      "Grego",
-      "Polonês"
-    ],
-    "O húngaro pertence à família urálica, assim como o finlandês e o estoniano."
+    "Ao ultrapassar o segundo colocado, você assume a posição dele."
   ]
 ];
 
