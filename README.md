@@ -1,6 +1,6 @@
-# Jogo da Velha — Desafio de Conhecimentos Gerais
+# Jogo da Velha — Desafio de Matemática
 
-Jogo educativo em que cada casa só é conquistada acertando uma pergunta de múltipla escolha. São 32 perguntas de conhecimentos gerais, com explicação após cada resposta.
+Jogo educativo em que cada casa só é conquistada acertando uma pergunta de múltipla escolha. São 32 perguntas exclusivamente de matemática, com explicação após cada resposta.
 
 Como usar: abra o `index.html` no navegador (computador ou celular). Não precisa de instalação, login ou internet para jogar localmente.
 
