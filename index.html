@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jogo da Velha — Desafio da Gravidez</title>
+<title>Jogo da Velha — Desafio da Gravidez | Eduarda Lima</title>
 <style>
   :root{
     --texto:#2d2a4a; --suave:#5f5a82;
@@ -111,6 +111,25 @@
   .retorno.errada{background:var(--errado-bg)} .retorno.errada strong{color:var(--errado)}
   .rodape{text-align:center;margin-top:14px}
 
+
+  .capa{
+    position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:clamp(10px,2.4vh,24px);padding:24px;text-align:center;overflow-y:auto;
+    background:linear-gradient(135deg,#e6f1ff 0%,#efe8ff 50%,#ffe8f3 100%);
+  }
+  .capa .selo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--lilas);background:var(--lilas-bg);
+    padding:8px 22px;border-radius:999px;font-size:clamp(.95rem,2.6vh,1.5rem)}
+  .capa h1{font-size:clamp(2rem,7vh,4.2rem);max-width:14em}
+  .capa h1 span{display:block;color:var(--o);font-size:.62em;margin-top:.2em}
+  .capa .autora{font-size:clamp(1.1rem,3vh,1.8rem);color:var(--suave)}
+  .capa .autora strong{display:block;color:var(--texto);font-size:1.25em}
+  .capa .simbolos{display:flex;gap:18px}
+  .capa .simbolos svg{width:clamp(56px,10vh,96px);height:clamp(56px,10vh,96px);fill:none;stroke-width:13;stroke-linecap:round}
+  .capa .simbolos .sx{stroke:var(--x)} .capa .simbolos .so{stroke:var(--o)}
+  .capa .botao{font-size:clamp(1.2rem,3vh,1.7rem);padding:14px 44px}
+  .capa.sai{animation:sair .45s ease forwards}
+  @keyframes sair{to{opacity:0;transform:scale(1.04)}}
+
   .confete{position:fixed;top:-20px;width:11px;height:18px;border-radius:3px;pointer-events:none;z-index:5;animation:cair linear forwards}
 
   @keyframes surgir{from{transform:scale(0) rotate(-90deg)}to{transform:scale(1) rotate(0)}}
@@ -123,7 +142,18 @@
 </head>
 <body>
 
-<main id="jogo">
+<div id="capa" class="capa">
+  <div class="selo">Trabalho de Ciências</div>
+  <h1>Jogo da Velha<span>Desafio da Gravidez</span></h1>
+  <div class="simbolos" aria-hidden="true">
+    <svg class="sx" viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg>
+    <svg class="so" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg>
+  </div>
+  <p class="autora">Apresentado por<strong>Eduarda Lima</strong></p>
+  <button id="comecar" class="botao" type="button">Começar</button>
+</div>
+
+<main id="jogo" inert>
   <header>
     <h1>Jogo da Velha</h1>
     <p>Desafio da Gravidez</p>
@@ -438,6 +468,12 @@ function soltarConfete(){
 $("continuar").onclick = continuar;
 $("nova").onclick = novaPartida;
 novaPartida();
+$("jogo").inert = true; // o jogo só libera depois da capa
+$("comecar").onclick = () => {
+  $("capa").classList.add("sai");
+  setTimeout(() => { $("capa").remove(); $("jogo").inert = false; $("nova").focus(); }, 450);
+};
+$("comecar").focus();
 </script>
 </body>
 </html>
