@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jogo da Velha — Desafio de Matemática | Eduarda Lima</title>
+<title>Jogo da Velha — Desafio das Batalhas de Rima | Eduarda Lima</title>
 <style>
   :root{
     --texto:#2d2a4a; --suave:#5f5a82;
@@ -185,11 +185,11 @@
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <svg class="deco d1" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d4" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40"/></svg><svg class="deco d5" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg><svg class="deco d6" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12L88 88M88 12L12 88"/></svg>
   <div class="vidro">
-    <div class="selo">Quiz de matemática</div>
+    <div class="selo">Cultura de rima brasileira</div>
     <h1>Jogo da Velha</h1>
-    <div class="sub">Desafio de Matemática</div>
+    <div class="sub">Desafio das Batalhas de Rima</div>
     <div class="mini" aria-hidden="true"><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i><i class=""></i><i class="o"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/></svg></i><i class=""></i><i class="x"><svg viewBox="0 0 100 100"><path d="M12 12L88 88M88 12L12 88"/></svg></i></div>
-    <div class="temas"><span>Cálculo mental</span><span>Matemática</span><span>Raciocínio lógico</span></div>
+    <div class="temas"><span>MCs</span><span>Batalhas</span><span>Freestyle</span></div>
     <div class="autora">Apresentado por<strong>Eduarda Lima</strong></div>
     <button id="comecar" class="botao" type="button">Começar <span>→</span></button>
   </div>
@@ -198,7 +198,7 @@
 <main id="jogo" inert>
   <header>
     <h1>Jogo da Velha</h1>
-    <p>Desafio de Matemática</p>
+    <p>Desafio das Batalhas de Rima</p>
   </header>
 
   <section class="placar" aria-label="Placar">
@@ -230,356 +230,356 @@
 // As alternativas são embaralhadas na hora de exibir.
 const PERGUNTAS = [
   [
-    "Porcentagem",
-    "Um produto de R$ 250 recebe 20% de desconto. Qual é o preço final?",
+    "BDA",
+    "Qual cidade foi o berço da Batalha da Aldeia?",
     [
-      "R$ 200",
-      "R$ 210",
-      "R$ 225",
-      "R$ 230"
+      "Barueri",
+      "Osasco",
+      "Guarulhos",
+      "Santos"
     ],
-    "250 × 0,80 = 200."
+    "A Aldeia começou em Barueri, em 2016."
   ],
   [
-    "Cálculo mental",
-    "Quanto é 17 × 12?",
+    "BDA",
+    "Quem venceu a primeira edição regular da Aldeia?",
     [
-      "204",
-      "194",
-      "214",
-      "224"
+      "Menor SP",
+      "Kant",
+      "Cesar",
+      "Dudu"
     ],
-    "17 × 10 + 17 × 2 = 204."
+    "Menor SP ganhou a BDA 1."
   ],
   [
-    "Porcentagem",
-    "Um preço aumenta 25% e depois diminui 20%. Qual a variação final?",
+    "BDA",
+    "Quem completou o trio de Cesar e Dudu na BDA 1 Ano?",
     [
-      "0%",
-      "5% de aumento",
-      "5% de redução",
-      "10% de aumento"
+      "Araps",
+      "Noventa",
+      "Kant",
+      "Salvador"
     ],
-    "1,25 × 0,8 = 1."
+    "Araps integrou a formação campeã inaugural."
   ],
   [
-    "Frações",
-    "Quanto é 3/4 + 2/3?",
+    "BDA",
+    "Quem entrou no trio de Cesar e Dudu na BDA 2 Anos?",
     [
-      "17/12",
-      "5/7",
-      "5/12",
-      "13/12"
+      "Noventa",
+      "Neo",
+      "Apollo",
+      "Big Mike"
     ],
-    "9/12 + 8/12 = 17/12."
+    "Noventa foi o terceiro integrante campeão."
   ],
   [
-    "Potências",
-    "Quanto é 2⁵ × 2³?",
+    "BDA",
+    "Qual trio venceu a BDA 3 Anos?",
     [
-      "256",
-      "64",
-      "128",
-      "512"
+      "Noventa, Kant e Salvador",
+      "Cesar, Dudu e Araps",
+      "Kant, Prado e Neo",
+      "Apollo, Neo e Tavin"
     ],
-    "2⁵ × 2³ = 2⁸ = 256."
+    "O título da terceira edição ficou com Noventa, Kant e Salvador."
   ],
   [
-    "Álgebra",
-    "Se 3x − 7 = 20, quanto vale x?",
+    "BDA",
+    "Qual trio levou a BDA 4 Anos?",
     [
-      "9",
-      "7",
-      "11",
-      "13"
+      "Guerra, Refel e Nauí",
+      "Kant, Prado e Neo",
+      "Kroy, Japa e Bask",
+      "Cesar, Dudu e Noventa"
     ],
-    "3x = 27, logo x = 9."
+    "Guerra, Refel e Nauí venceram a quarta edição."
   ],
   [
-    "Geometria",
-    "Qual a área de um triângulo de base 14 cm e altura 9 cm?",
+    "BDA",
+    "Quem venceu a BDA 5 Anos ao lado de Big Mike e Jotapê?",
     [
-      "63 cm²",
-      "126 cm²",
-      "46 cm²",
-      "72 cm²"
+      "Apollo",
+      "Neo",
+      "Tavin",
+      "Prado"
     ],
-    "14 × 9 ÷ 2 = 63."
+    "Apollo completou o trio vencedor."
   ],
   [
-    "Probabilidade",
-    "Ao lançar dois dados justos, qual a chance de obter soma 7?",
+    "BDA",
+    "Quem foi campeão da BDA 6, 7 e 8 Anos consecutivamente?",
     [
-      "1/6",
-      "1/12",
-      "1/9",
-      "1/36"
+      "Neo",
+      "Jotapê",
+      "Apollo",
+      "Kant"
     ],
-    "Há 6 resultados favoráveis entre 36 possíveis."
+    "Neo conquistou três aniversários seguidos."
   ],
   [
-    "Cálculo mental",
-    "Quanto é 125 × 8?",
+    "BDA",
+    "Quem completou o trio de Apollo e Neo na BDA 8 Anos?",
     [
-      "1000",
-      "900",
-      "1100",
-      "950"
+      "Tavin",
+      "Big Mike",
+      "Prado",
+      "Bask"
     ],
-    "125 × 8 = 1000."
+    "Tavin foi o terceiro campeão da oitava edição."
   ],
   [
-    "Raciocínio lógico",
-    "Qual o próximo número da sequência 2, 6, 12, 20, 30?",
+    "BDA",
+    "Qual trio venceu a BDA 9 Anos?",
     [
-      "42",
-      "40",
-      "44",
-      "36"
+      "Kroy, Japa e Bask",
+      "Jotapê, Apollo e Negrote",
+      "Kant, Prado e Neo",
+      "Guerra, Refel e Nauí"
     ],
-    "As diferenças são 4, 6, 8, 10 e 12."
+    "Kroy, Japa e Bask conquistaram a nona edição."
   ],
   [
-    "Regra de três",
-    "Se 6 máquinas produzem 120 peças em uma hora, quantas 9 máquinas iguais produzem nesse tempo?",
+    "BDA",
+    "Quem venceu a BDA 10 Anos junto de Jotapê e Apollo?",
     [
-      "180",
-      "160",
-      "150",
-      "200"
+      "Negrote",
+      "Neo",
+      "Big Mike",
+      "Kroy"
     ],
-    "Cada máquina produz 20 peças; 9 × 20 = 180."
+    "Negrote integrou o trio campeão em agosto de 2026."
   ],
   [
-    "Geometria",
-    "Qual a hipotenusa de um triângulo retângulo com catetos 9 e 12?",
+    "Nacional",
+    "Quem conquistou as duas primeiras edições do Duelo de MCs Nacional?",
     [
-      "15",
+      "Douglas Din",
+      "Sid",
+      "Laricio",
+      "Orochi"
+    ],
+    "Douglas Din venceu em 2012 e 2013."
+  ],
+  [
+    "Nacional",
+    "Quantos anos Orochi tinha quando venceu o Nacional de 2015?",
+    [
+      "16",
       "18",
-      "21",
-      "13"
+      "19",
+      "21"
     ],
-    "√(81 + 144) = 15."
+    "Orochi conquistou o título aos 16 anos."
   ],
   [
-    "Porcentagem",
-    "R$ 80 representam 16% de qual valor?",
+    "Nacional",
+    "Quem foi o adversário de Cesar na final nacional de 2017?",
     [
-      "R$ 500",
-      "R$ 400",
-      "R$ 600",
-      "R$ 480"
+      "Drizzy",
+      "Sid",
+      "Alves",
+      "Miliano"
     ],
-    "80 ÷ 0,16 = 500."
+    "Cesar superou Drizzy na decisão."
   ],
   [
-    "Álgebra",
-    "Se x + y = 18 e x − y = 4, quanto vale x?",
+    "Nacional",
+    "Quem foi a primeira mulher campeã do Duelo Nacional?",
     [
-      "11",
-      "9",
-      "7",
-      "13"
+      "Kaemy",
+      "Mirapotira",
+      "Devilzinha",
+      "Sara Krl"
     ],
-    "Somando as equações: 2x = 22."
+    "Kaemy conquistou o título em 2023."
   ],
   [
-    "Cálculo mental",
-    "Quanto é 999 + 999 + 999?",
+    "Nacional",
+    "Quem disputou a final nacional de 2023 contra Kaemy?",
     [
-      "2997",
-      "2999",
-      "3000",
-      "2996"
+      "Neo BXD",
+      "Japa",
+      "Martzin",
+      "Big Mike"
     ],
-    "3000 − 3 = 2997."
+    "Kaemy superou Neo BXD."
   ],
   [
-    "Geometria",
-    "Quantas diagonais possui um octógono?",
+    "Nacional",
+    "Quem venceu o Duelo Nacional de 2025?",
     [
-      "20",
-      "16",
-      "24",
-      "28"
+      "Japa",
+      "Barreto",
+      "Martzin",
+      "Noventa"
     ],
-    "8 × (8 − 3) ÷ 2 = 20."
+    "Japa conquistou o título representando a Bahia."
   ],
   [
-    "Frações",
-    "Quanto é 5/6 de 72?",
+    "Nacional",
+    "Quem venceu o Duelo Nacional de 2024?",
     [
-      "60",
-      "54",
-      "48",
-      "66"
+      "Martzin",
+      "Japa",
+      "Jotapê",
+      "Alves"
     ],
-    "72 ÷ 6 × 5 = 60."
+    "Martzin superou Japa na decisão."
   ],
   [
-    "Estatística",
-    "Qual é a mediana dos números 3, 5, 8, 12, 20, 24?",
+    "Nacional",
+    "Quem venceu Noventa na final nacional de 2026?",
     [
-      "10",
-      "8",
-      "12",
-      "11"
+      "Jotapê",
+      "Apollo",
+      "Neo",
+      "Big Mike"
     ],
-    "A média dos dois valores centrais é (8 + 12)/2."
+    "Jotapê conquistou o título em novembro de 2026."
   ],
   [
-    "Matemática financeira",
-    "R$ 1000 aplicados a juros compostos de 10% ao ano rendem quanto de juros em dois anos?",
+    "Batalhas",
+    "Em qual cidade fica a Batalha do Tanque?",
     [
-      "R$ 210",
-      "R$ 200",
-      "R$ 220",
-      "R$ 110"
+      "São Gonçalo",
+      "Niterói",
+      "Duque de Caxias",
+      "Nova Iguaçu"
     ],
-    "1000 × 1,1² = 1210; juros = 210."
+    "O Tanque é uma referência de São Gonçalo, no RJ."
   ],
   [
-    "Raciocínio lógico",
-    "Cinco pessoas se cumprimentam uma vez por par. Quantos apertos de mão acontecem?",
+    "Batalhas",
+    "Qual viaduto é tradicionalmente associado ao Duelo de MCs de Belo Horizonte?",
     [
-      "10",
-      "15",
-      "20",
-      "25"
+      "Santa Tereza",
+      "Santa Ifigênia",
+      "do Chá",
+      "Jacareí"
     ],
-    "5 × 4 ÷ 2 = 10."
+    "O Viaduto Santa Tereza é um espaço histórico da cena mineira."
   ],
   [
-    "Potências",
-    "Qual é a raiz cúbica de 1728?",
+    "Batalhas",
+    "Em qual cidade surgiu a Batalha da Matrix?",
     [
-      "12",
-      "14",
-      "16",
-      "18"
+      "São Bernardo do Campo",
+      "Barueri",
+      "Campinas",
+      "Sorocaba"
     ],
-    "12³ = 1728."
+    "A Matrix surgiu no ABC paulista."
   ],
   [
-    "Cálculo mental",
-    "Quanto é 35²?",
+    "Batalhas",
+    "Qual destas batalhas surgiu no Rio de Janeiro em 2003?",
     [
-      "1225",
-      "1125",
-      "1325",
-      "1205"
+      "Batalha do Real",
+      "Batalha da Aldeia",
+      "Batalha da Matrix",
+      "Batalha do Museu"
     ],
-    "35 × 35 = 1225."
+    "A Batalha do Real é um marco pioneiro do freestyle brasileiro."
   ],
   [
-    "Probabilidade",
-    "Uma caixa tem 4 bolas azuis e 6 vermelhas. Qual a chance de retirar duas azuis sem reposição?",
+    "Batalhas",
+    "A Batalha da Escadaria surgiu em qual capital?",
     [
-      "2/15",
-      "4/25",
-      "1/5",
-      "1/3"
+      "Recife",
+      "Salvador",
+      "Fortaleza",
+      "Natal"
     ],
-    "4/10 × 3/9 = 2/15."
+    "A Escadaria integra a cena pernambucana."
   ],
   [
-    "Álgebra",
-    "Qual é a maior raiz de x² − 9x + 20 = 0?",
+    "Batalhas",
+    "A Batalha do Cangaço surgiu em qual município cearense?",
     [
-      "5",
-      "4",
-      "9",
-      "10"
+      "Juazeiro do Norte",
+      "Sobral",
+      "Crato",
+      "Iguatu"
     ],
-    "(x − 4)(x − 5) = 0."
+    "A roda surgiu em Juazeiro do Norte em 2017."
   ],
   [
-    "Geometria",
-    "Qual é o volume de um cubo de aresta 7 cm?",
+    "Freestyle",
+    "O que caracteriza uma punchline?",
     [
-      "343 cm³",
-      "294 cm³",
-      "49 cm³",
-      "147 cm³"
+      "Um arremate de impacto",
+      "A introdução instrumental",
+      "O sorteio dos adversários",
+      "Uma pausa técnica"
     ],
-    "7³ = 343."
+    "É a conclusão marcante de uma construção de versos."
   ],
   [
-    "Raciocínio lógico",
-    "Um relógio marca 3h30. Qual o menor ângulo entre os ponteiros?",
+    "Freestyle",
+    "Qual formato prioriza a troca rápida de versos entre adversários?",
     [
-      "75°",
-      "90°",
-      "60°",
-      "105°"
+      "Bate-volta",
+      "Batalha de tema",
+      "Cypher gravada",
+      "Showcase"
     ],
-    "O ponteiro das horas está a 105° e o dos minutos a 180°."
+    "No bate-volta, os MCs alternam intervenções curtas."
   ],
   [
-    "Cálculo mental",
-    "Quanto é 48 ÷ 6 × 3 + 2?",
+    "Freestyle",
+    "Qual formato prioriza desenvolver um assunto em vez de atacar o oponente?",
     [
-      "26",
-      "10",
-      "24",
-      "30"
+      "Batalha do conhecimento",
+      "Batalha de sangue",
+      "Disputa de beatbox",
+      "Batalha de DJs"
     ],
-    "Divisão e multiplicação da esquerda para a direita: 8 × 3 + 2."
+    "O conhecimento valoriza a argumentação sobre um tema."
   ],
   [
-    "Estatística",
-    "A média de quatro números é 15. Três são 10, 14 e 18. Qual o quarto?",
+    "Freestyle",
+    "O que significa flow no rap?",
     [
-      "18",
-      "16",
-      "20",
-      "22"
+      "A maneira de encaixar versos no ritmo",
+      "O volume do microfone",
+      "A votação do público",
+      "O número de rounds"
     ],
-    "A soma é 60; 60 − 42 = 18."
+    "Flow envolve cadência, ritmo e articulação dos versos."
   ],
   [
-    "Regra de três",
-    "Quatro torneiras iguais enchem um tanque em 6 horas. Quanto tempo duas torneiras levam?",
+    "Freestyle",
+    "O que é uma rima multissilábica?",
     [
-      "12 horas",
-      "3 horas",
-      "8 horas",
-      "10 horas"
+      "Uma rima com correspondência sonora em várias sílabas",
+      "Uma rima feita sem instrumental",
+      "Uma rima repetida pelo público",
+      "Uma rima com apenas uma vogal"
     ],
-    "Metade da vazão exige o dobro do tempo."
+    "Ela aproxima sons ao longo de múltiplas sílabas."
   ],
   [
-    "Porcentagem",
-    "Qual é o aumento percentual de 80 para 100?",
+    "Hip-hop",
+    "Qual é a função de um beatmaker?",
     [
-      "25%",
-      "20%",
-      "30%",
-      "15%"
+      "Criar bases instrumentais",
+      "Julgar obrigatoriamente as batalhas",
+      "Organizar a chave do torneio",
+      "Escolher o campeão nacional"
     ],
-    "(100 − 80) ÷ 80 = 0,25."
+    "O beatmaker produz beats para o rap."
   ],
   [
-    "Raciocínio lógico",
-    "Um pai tem 40 anos e o filho 10. Daqui a quantos anos o pai terá o dobro da idade do filho?",
+    "Hip-hop",
+    "O que significa a sigla MC?",
     [
-      "20",
-      "10",
-      "15",
-      "30"
+      "Mestre de cerimônias",
+      "Músico de cordas",
+      "Mestre de composição",
+      "Microfone central"
     ],
-    "40 + x = 2(10 + x), então x = 20."
-  ],
-  [
-    "Combinatória",
-    "Quantos códigos de três algarismos distintos podem ser feitos usando apenas 1, 2, 3, 4 e 5?",
-    [
-      "60",
-      "125",
-      "20",
-      "120"
-    ],
-    "5 × 4 × 3 = 60."
+    "MC vem do inglês Master of Ceremonies."
   ]
 ];
 
